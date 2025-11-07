@@ -1,5 +1,6 @@
 
 import os
+import platform
 from typing import Literal
 from PIL import Image, ImageDraw, ImageFont
 
@@ -20,8 +21,30 @@ def create_a4_bg(orientation: Literal["horizontal", 'vertical'], dpi: int = 300)
             f"Unknown orientation of A4 paper: {orientation}")
 
 
+def get_cross_platform_font(size):
+    system_fonts = {
+        'Windows': ['msyh.ttc', 'simhei.ttf', 'simsun.ttc'],
+        'Darwin': ['PingFang.ttc', 'STHeiti Light.ttc'],
+        'Linux': ['wqy-microhei.ttc', 'NotoSansCJK-Regular.ttc']
+    }
+    
+    current_system = platform.system()
+    font_list = system_fonts.get(current_system, [])
+
+    for font_name in font_list:
+        try:
+            return ImageFont.truetype(font_name, size)
+        except OSError:
+            continue
+    
+    try:
+        return ImageFont.load_default(size)
+    except AttributeError:
+        return ImageFont.load_default()
+
+
 def draw_text(img, pos, text):
-    font = ImageFont.truetype('fonts/HarmonyOS_Sans_SC_Black.ttf', 60)
+    font = get_cross_platform_font(60)
     img_draw = ImageDraw.Draw(img)
     img_draw.text(pos, text, fill=(255, 0, 0), font=font)
 
