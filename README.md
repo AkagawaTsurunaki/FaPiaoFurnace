@@ -30,6 +30,8 @@ fapiaofurnace merge -p "path/to/your/payment.png" -f "path/to/your/fapiao.pdf" -
 
 `-o` （可选）合并图片的输出路径，如果不指定参数默认是运行命令时的当前工作路径（current working directory）。
 
+`-d` （可选）对本次交易的补充描述，例如：因满减实付114元。默认使用红色字体。
+
 批量处理支付记录和发票文件。
 
 ```shell
@@ -37,4 +39,3 @@ fapiaofurnace scan -d "path/to/your/folder"
 ```
 
 `-d` （可选）要进行批量处理的目录路径，程序会递归遍历该目录下的所有子目录，且**任一子目录只能包含单张支付记录图片和单张发票文件**，否则程序会报错。如果不指定参数默认是运行命令时的当前工作路径（current working directory）。
-
